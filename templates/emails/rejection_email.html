@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Admission Update</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9fafb;
+      color: #1a202c;
+      padding: 20px;
+    }
+    .container {
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .header {
+      background-color: #e53e3e;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      border-radius: 6px 6px 0 0;
+    }
+    .content {
+      padding: 20px;
+      text-align: left;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #718096;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>Application Status Update</h2>
+    </div>
+    <div class="content">
+      <p>Dear <strong>{{ name }}</strong>,</p>
+
+      <p>We appreciate your interest in our institution and your effort in applying for the <strong>{{ course }}</strong> program.</p>
+      <p>After careful consideration, we regret to inform you that your application was not selected for this admission cycle.</p>
+
+      <p>We encourage you to apply again in the future and wish you all the best in your academic journey.</p>
+
+      <p>Warm regards,<br><strong>Admissions Team</strong></p>
+    </div>
+    <div class="footer">
+      &copy; {{ year }} | Student Admission Portal
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title or "Student Admission Portal" }}</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+<nav class="bg-blue-600 text-white p-4">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+        <h1 class="text-lg font-bold">Student Admission Portal</h1>
+        <div class="space-x-4">
+            <a href="{{ url_for('register_applicant') }}" class="hover:underline">Apply</a>
+            {% if current_user.is_authenticated and current_user.is_admin %}
+                <a href="{{ url_for('admin_dashboard') }}" class="hover:underline">Admin Dashboard</a>
+                <a href="{{ url_for('logout') }}" class="hover:underline">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="hover:underline">Admin Login</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow container mx-auto p-6">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="p-3 my-2 rounded {{ 'bg-green-100 text-green-800' if category == 'success' else 'bg-red-100 text-red-800' }}">
+            {{ msg }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="bg-gray-800 text-white p-4 text-center">
+    &copy; {{ current_year or 2025 }} | Student Admission Portal
+</footer>
+
+</body>
+</html>

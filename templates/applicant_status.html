@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-lg mx-auto bg-white p-6 rounded shadow">
+    <h2 class="text-2xl font-semibold mb-4">Application Status</h2>
+    <p><strong>Name:</strong> {{ applicant.name }}</p>
+    <p><strong>Email:</strong> {{ applicant.email }}</p>
+    <p><strong>Course:</strong> {{ applicant.course_applied }}</p>
+    <p><strong>Status:</strong>
+        <span class="{% if applicant.status == 'Approved' %}text-green-600{% elif applicant.status == 'Rejected' %}text-red-600{% else %}text-yellow-600{% endif %}">
+            {{ applicant.status }}
+        </span>
+    </p>
+    <div class="mt-4">
+        <a href="{{ url_for('register_applicant') }}" class="text-blue-600 hover:underline">Apply Again</a>
+    </div>
+</div>
+{% endblock %}
